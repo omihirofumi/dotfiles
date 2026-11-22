@@ -99,6 +99,7 @@ pnpm = "latest"
 "~/.codex/AGENTS.md" = ".config/agents/AGENTS.md"
 "~/.gemini/GEMINI.md" = ".config/agents/AGENTS.md"
 "~/.gemini/config/skills" = "~/.agents/skills"
+"~/.gemini/config/hooks.json" = ".config/gemini/hooks.json"
 "~/.config/zed/settings.json" = { source = ".config/zed/settings.json", mode = "symlink" }
 "~/.config/hunk/config.toml" = { source = ".config/hunk/config.toml" }
 "~/.grok/config.toml" = ".config/grok/config.toml"
