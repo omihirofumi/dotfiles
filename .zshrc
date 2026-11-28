@@ -74,6 +74,7 @@ alias cat="bat"
 alias ls="eza -l"
 alias la="eza -la"
 alias ll="eza -la"
+alias 'agy!'="agy --dangerously-skip-permissions"
 
 ######## prompt / helpers ########
 # ログインシェルでは後から /etc/zprofile の path_helper が /usr/bin を先頭に戻すため、優先順を復元する
