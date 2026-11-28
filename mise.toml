@@ -120,6 +120,7 @@ args = ["property", "--set", '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc
 run_at_load = true
 
 [bootstrap.macos.dock]
+orientation = "right"
 autohide = true
 show_recents = false
 mru_spaces = false

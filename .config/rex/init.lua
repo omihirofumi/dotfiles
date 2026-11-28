@@ -49,8 +49,8 @@ rex.bind("ctrl+b>shift+n", "session.new")
 
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
 
-require("tab_switcher")
-rex.bind("cmd+p", "switch_tab")
+-- require("tab_switcher")
+-- rex.bind("cmd+p", "switch_tab")
 
 require("agent_selection")
 rex.bind("cmd+e", "agent_selection")
