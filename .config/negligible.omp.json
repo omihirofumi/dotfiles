@@ -34,6 +34,7 @@
         },
         {
           "options": {
+            "disable_with_jj": true,
             "untracked_modes": {
               "*": "no"
             }

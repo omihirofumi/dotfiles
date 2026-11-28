@@ -1,13 +1,59 @@
 ######## core env ########
-export LANG=ja_JP.UTF-8
-export LC_ALL=ja_JP.UTF-8
+_zsh_cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+_zsh_zcompdump="${_zsh_cache_dir}/zcompdump-${ZSH_VERSION}"
+[[ -d "$_zsh_cache_dir" ]] || mkdir -p "$_zsh_cache_dir" 2>/dev/null
+
+_zsh_write_cache() {
+  local target="$1" tmp
+  shift
+  tmp=$(mktemp "${target}.XXXXXXXX") || return 1
+  if "$@" >| "$tmp" && mv -f -- "$tmp" "$target"; then
+    return 0
+  fi
+  rm -f -- "$tmp"
+  return 1
+}
+
+_zsh_cache_source() {
+  local cache="${_zsh_cache_dir}/${1}.zsh" bin
+  bin=$(whence -p "$2") || return 1
+  shift 2
+  if [[ ! -s "$cache" || "$bin" -nt "$cache" ]]; then
+    if ! _zsh_write_cache "$cache" "$@" 2>/dev/null; then
+      local script
+      script=$("$@") || return 1
+      eval "$script"
+      return
+    fi
+  fi
+  source "$cache"
+}
+
+if [[ -d /usr/share/locale/ja_JP.UTF-8 || -d /usr/lib/locale/ja_JP.utf8 || -d /usr/lib/locale/ja_JP.UTF-8 ]]; then
+  export LANG=ja_JP.UTF-8
+  export LC_ALL=ja_JP.UTF-8
+elif [[ -s "${_zsh_cache_dir}/locale.zsh" ]]; then
+  source "${_zsh_cache_dir}/locale.zsh"
+else
+  if locale -a 2>/dev/null | grep -qiE '^ja_JP\.utf-?8$'; then
+    _zsh_write_cache "${_zsh_cache_dir}/locale.zsh" printf '%s\n' 'export LANG=ja_JP.UTF-8' 'export LC_ALL=ja_JP.UTF-8' 2>/dev/null
+    export LANG=ja_JP.UTF-8
+    export LC_ALL=ja_JP.UTF-8
+  else
+    _zsh_write_cache "${_zsh_cache_dir}/locale.zsh" printf '%s\n' 'export LANG=C.UTF-8' 'export LC_ALL=C.UTF-8' 2>/dev/null
+    export LANG=C.UTF-8
+    export LC_ALL=C.UTF-8
+  fi
+fi
 
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#808080"
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 export EDITOR=hx
-export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
+if [ -S "${HOME}/.colima/default/docker.sock" ]; then
+  export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
+fi
 export MISE_EXPERIMENTAL=1
 export GROK_TERMINAL_THEME=1
 export GROK_THEME=terminal
@@ -30,9 +76,18 @@ alias la="eza -la"
 alias ll="eza -la"
 
 ######## prompt / helpers ########
-# .zshenv でも足しているが、ログインシェルでは後から /etc/zprofile の path_helper が /usr/bin を前に戻すので、ここでもう一度 Homebrew を先頭にする
-if [ -x /opt/homebrew/bin/brew ]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+# ログインシェルでは後から /etc/zprofile の path_helper が /usr/bin を先頭に戻すため、優先順を復元する
+typeset -U path fpath
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  "$HOME/.elan/bin"
+  ${HOMEBREW_PREFIX:+"$HOMEBREW_PREFIX/bin"}
+  ${HOMEBREW_PREFIX:+"$HOMEBREW_PREFIX/sbin"}
+  $path
+)
+if [ -d "$HOME/.rd/bin" ]; then
+  path=("$HOME/.rd/bin" $path)
 fi
 
 # opam (OCaml)
@@ -50,19 +105,10 @@ if command -v oh-my-posh >/dev/null 2>&1; then
   eval "$(oh-my-posh init zsh --config "$HOME/.config/negligible.omp.json")"
 fi
 
-if command -v ww >/dev/null 2>&1; then
-  eval "$(ww init zsh)"
-fi
+_zsh_cache_source ww ww ww init zsh
 
 ######## fzf ########
-if command -v fzf >/dev/null 2>&1; then
-  source <(fzf --zsh)
-fi
-
-# zoxide
-if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init zsh)"
-fi
+_zsh_cache_source fzf fzf fzf --zsh
 
 ######## key bindings ########
 # ctrl + M for ghostty
@@ -76,61 +122,8 @@ zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 bindkey '^X^F' fzf-file-widget
 
-######## zinit ########
-if [ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh" ]; then
-  source "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh"
-  autoload -Uz _zinit
-  (( $+_comps )) && _comps[zinit]=_zinit
-
-  # annex（light-mode / turbo なし）
-  zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
-    zdharma-continuum/zinit-annex-rust
-
-  # async / colors
-  zinit light mafredri/zsh-async
-  # Defer 256color setup to reduce startup cost.
-  zinit ice wait'1' silent
-  zinit light chrissicool/zsh-256color
-
-  # completions（compinit 前）
-  zinit ice blockf
-  zinit light zsh-users/zsh-completions
-
-  # compinit（ここで一度だけ）
-  autoload -Uz compinit
-  compinit -C
-
-  # fzf-tab（compinit 後）
-  zinit light Aloxaf/fzf-tab
-
-  # syntax highlight / history substring / autosuggestions
-  zinit light zsh-users/zsh-syntax-highlighting
-  zinit light zsh-users/zsh-history-substring-search
-  zinit light zsh-users/zsh-autosuggestions
-
-  # emojify（command）
-  zinit ice as"command"
-  zinit light mrowa44/emojify
-
-  # z
-  zinit light agkozak/zsh-z
-
-  # git-fuzzy（command）
-  zinit ice as"command" pick"bin/git-fuzzy"
-  zinit light bigH/git-fuzzy
-fi
-
-######## jj completion ########
-# jj がある時だけ
-if command -v jj >/dev/null 2>&1; then
-  source <(COMPLETE=zsh jj)
-fi
-
 ######## kubectl ########
-if command -v kubectl >/dev/null 2>&1; then
+if whence -p kubectl >/dev/null 2>&1; then
   alias k="kubectl"
   alias kg="kubectl get"
   alias kgp="kubectl get pods"
@@ -151,16 +144,72 @@ if command -v kubectl >/dev/null 2>&1; then
   alias kctx="kubectx"
   # kubens 相当。現在のコンテキストの既定 namespace を切り替える
   kns() { kubectl config set-context --current --namespace="$1"; }
-
-  # mise shim 経由の completion 生成は毎回 200ms 以上かかるためファイルにキャッシュする
-  _kubectl_comp="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/kubectl_completion.zsh"
-  if [ ! -s "$_kubectl_comp" ]; then
-    mkdir -p "${_kubectl_comp:h}"
-    kubectl completion zsh > "$_kubectl_comp"
-  fi
-  source "$_kubectl_comp"
-  unset _kubectl_comp
 fi
+
+_zsh_load_completions() {
+  _zsh_cache_source jj-completion jj env COMPLETE=zsh jj
+  _zsh_cache_source ww-completion ww ww completion zsh
+  _zsh_cache_source kubectl-completion kubectl kubectl completion zsh
+}
+
+######## zinit ########
+_zinit_path=""
+for _zinit_zsh in \
+  "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh" \
+  "${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git/zinit.zsh"; do
+  if [ -f "$_zinit_zsh" ]; then
+    _zinit_path="$_zinit_zsh"
+    break
+  fi
+done
+if [ -n "$_zinit_path" ]; then
+  typeset -gA ZINIT
+  ZINIT[ZCOMPDUMP_PATH]="$_zsh_zcompdump"
+  source "$_zinit_path"
+  autoload -Uz _zinit
+  (( $+_comps )) && _comps[zinit]=_zinit
+
+  _zsh_compinit() {
+    setopt localoptions extendedglob
+    if [[ -n "${ZINIT[ZCOMPDUMP_PATH]}"(#qNmh-24) ]]; then
+      ZINIT[COMPINIT_OPTS]="-C"
+    else
+      ZINIT[COMPINIT_OPTS]=""
+    fi
+    zicompinit
+    zicdreplay
+    _zsh_load_completions
+    unfunction _zsh_compinit
+  }
+
+  zinit ice wait"0a" lucid blockf
+  zinit light zsh-users/zsh-completions
+
+  zinit ice wait"0a" lucid as"command"
+  zinit light mrowa44/emojify
+
+  zinit ice wait"0a" lucid as"command" pick"bin/git-fuzzy"
+  zinit light bigH/git-fuzzy
+
+  # fzf-tab は compinit の直後、かつウィジェットをラップするプラグインより前に読み込む必要がある
+  zinit ice wait"0b" lucid atinit"_zsh_compinit"
+  zinit light Aloxaf/fzf-tab
+
+  zinit ice wait"0c" lucid
+  zinit light zsh-users/zsh-syntax-highlighting
+
+  zinit ice wait"0c" lucid
+  zinit light zsh-users/zsh-history-substring-search
+
+  # Turbo 読み込み時は初回 precmd が発火済みのため、明示的に開始する
+  zinit ice wait"0c" lucid atload"_zsh_autosuggest_start"
+  zinit light zsh-users/zsh-autosuggestions
+else
+  autoload -Uz compinit
+  compinit -C -d "$_zsh_zcompdump"
+  _zsh_load_completions
+fi
+unset _zinit_zsh _zinit_path
 
 ######## functions ########
 
@@ -297,21 +346,13 @@ function launch-yazi () {
 zle -N launch-yazi
 bindkey '^y' launch-yazi
 
-# Rancher Desktop（外部が管理するので存在時のみ）
-if [ -d "$HOME/.rd/bin" ]; then
-  export PATH="$HOME/.rd/bin:$PATH"
-fi
+# zinit の compdef スタブ登録後に読み込み、zicdreplay で z の補完を有効にする
+_zsh_cache_source zoxide zoxide zoxide init zsh
 
-# ww completion（存在時のみ）
-if command -v ww >/dev/null 2>&1; then
-  eval "$(ww completion zsh)"
-fi
-
-# direnv（home-manager が hook を提供しなくなったので自前で設定する）
 # mise activate より後に hook すること。chpwd で direnv の export を勝たせるため。
-if command -v direnv >/dev/null 2>&1; then
-  eval "$(direnv hook zsh)"
-fi
+_zsh_cache_source direnv direnv direnv hook zsh
+
+unset _zsh_zcompdump
 
 # Per-machine or untracked local overrides.
 if [ -f "$HOME/.zshrc_local" ]; then

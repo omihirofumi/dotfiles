@@ -7,59 +7,82 @@ idiomatic_version_file_ignore_minimum_versions = true
 activate_shims = false
 
 [tools]
-agy = "latest"
+agy = { version = "latest", os = ["macos"] }
+bat = { version = "latest", os = ["linux"] }
 claude = "latest"
 codex = "latest"
+delta = { version = "latest", os = ["linux"] }
+deno = { version = "latest", os = ["linux"] }
+difftastic = { version = "latest", os = ["linux"] }
+direnv = { version = "latest", os = ["linux"] }
+eza = { version = "latest", os = ["linux"] }
+fd = { version = "latest", os = ["linux"] }
+fzf = { version = "latest", os = ["linux"] }
+gh = { version = "latest", os = ["linux"] }
+ghq = { version = "latest", os = ["linux"] }
 "github:atusy/kakehashi" = "latest"
 "github:ushironoko/octorus" = "latest"
 go = "latest"
 "go:golang.org/x/tools/cmd/goimports" = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
+helix = { version = "latest", os = ["linux"] }
 hunk = "latest"
+jj = { version = "latest", os = ["linux"] }
+jjui = { version = "latest", os = ["linux"] }
+jq = { version = "latest", os = ["linux"] }
+lazygit = { version = "latest", os = ["linux"] }
 node = "latest"
 "npm:@angular/language-server" = "latest"
 "npm:@antfu/ni" = "latest"
+"npm:typescript" = { version = "latest", os = ["linux"] }
 "npm:vscode-langservers-extracted" = "latest"
+oh-my-posh = { version = "latest", os = ["linux"] }
 pnpm = "latest"
+ripgrep = { version = "latest", os = ["linux"] }
+rust-analyzer = { version = "latest", os = ["linux"] }
+sops = { version = "latest", os = ["linux"] }
+tmux = { version = "latest", os = ["linux"] }
+yazi = { version = "latest", os = ["linux"] }
+zoxide = { version = "latest", os = ["linux"] }
 
 [bootstrap.brew.taps]
 
 [bootstrap.packages]
-"brew:fzf" = "latest"
-"brew:zoxide" = "latest"
-"brew:zinit" = "latest"
-"brew:oh-my-posh" = "latest"
-"brew:git" = "latest"
-"brew:gh" = "latest"
-"brew:lazygit" = "latest"
-"brew:bat" = "latest"
-"brew:eza" = "latest"
-"brew:ripgrep" = "latest"
-"brew:fd" = "latest"
-"brew:jq" = "latest"
-"brew:ghq" = "latest"
-"brew:pet" = "latest"
-"brew:rustup" = "latest"
-"brew:docker" = "latest"
-"brew:docker-buildx" = "latest"
-"brew:docker-compose" = "latest"
-"brew:docker-credential-helper" = "latest"
-"brew:jj" = "latest"
-"brew:jjui" = "latest"
-"brew:sops" = "latest"
-"brew:tig" = "latest"
-"brew:tldr" = "latest"
-"brew:nb" = "latest"
-"brew:difftastic" = "latest"
-"brew:zls" = "latest"
-"brew:git-delta" = "latest"
-"brew:typescript" = "latest"
-"brew:mole" = "latest"
-"brew:yazi" = "latest"
-"brew:tmux" = "latest"
-"brew:direnv" = "latest"
-"brew:colima" = "latest"
-"brew:deno" = "latest"
+"brew:fzf" = { version = "latest", os = "macos" }
+"brew:zoxide" = { version = "latest", os = "macos" }
+"brew:zinit" = { version = "latest", os = "macos" }
+"brew:oh-my-posh" = { version = "latest", os = "macos" }
+"brew:git" = { version = "latest", os = "macos" }
+"brew:gh" = { version = "latest", os = "macos" }
+"brew:lazygit" = { version = "latest", os = "macos" }
+"brew:bat" = { version = "latest", os = "macos" }
+"brew:eza" = { version = "latest", os = "macos" }
+"brew:ripgrep" = { version = "latest", os = "macos" }
+"brew:fd" = { version = "latest", os = "macos" }
+"brew:jq" = { version = "latest", os = "macos" }
+"brew:ghq" = { version = "latest", os = "macos" }
+"brew:pet" = { version = "latest", os = "macos" }
+"brew:rustup" = { version = "latest", os = "macos" }
+"brew:docker" = { version = "latest", os = "macos" }
+"brew:docker-buildx" = { version = "latest", os = "macos" }
+"brew:docker-compose" = { version = "latest", os = "macos" }
+"brew:docker-credential-helper" = { version = "latest", os = "macos" }
+"brew:jj" = { version = "latest", os = "macos" }
+"brew:jjui" = { version = "latest", os = "macos" }
+"brew:sops" = { version = "latest", os = "macos" }
+"brew:tig" = { version = "latest", os = "macos" }
+"brew:tldr" = { version = "latest", os = "macos" }
+"brew:nb" = { version = "latest", os = "macos" }
+"brew:difftastic" = { version = "latest", os = "macos" }
+"brew:zls" = { version = "latest", os = "macos" }
+"brew:git-delta" = { version = "latest", os = "macos" }
+"brew:typescript" = { version = "latest", os = "macos" }
+"brew:mole" = { version = "latest", os = "macos" }
+"brew:yazi" = { version = "latest", os = "macos" }
+"brew:tmux" = { version = "latest", os = "macos" }
+"brew:direnv" = { version = "latest", os = "macos" }
+"brew:colima" = { version = "latest", os = "macos" }
+"brew:deno" = { version = "latest", os = "macos" }
 
 [bootstrap.repos]
 "~/.dotfiles" = { url = "https://github.com/omihirofumi/dotfiles", ref = "main" }
@@ -74,12 +97,8 @@ pnpm = "latest"
 "~/.tmux.conf" = ".tmux.conf"
 "~/.config/direnv/direnv.toml" = ".config/direnv/direnv.toml"
 "~/.config/negligible.omp.json" = ".config/negligible.omp.json"
-"~/.ideavimrc" = ".ideavimrc"
 "~/.local/bin" = { source = ".local/bin", mode = "symlink-each" }
-"~/.config/ghostty" = ".config/ghostty"
-"~/.config/borders" = ".config/borders"
-"~/.config/rex" = ".config/rex"
-"~/.config/helix/config.toml" = ".config/helix/config.toml"
+"~/.config/helix/config.toml" = { source = ".config/helix/config.toml", mode = "template" }
 "~/.config/helix/languages.toml" = ".config/helix/languages.toml"
 "~/.config/helix/themes" = ".config/helix/themes"
 "~/.config/jj" = ".config/jj"
@@ -94,15 +113,36 @@ pnpm = "latest"
 "~/.claude/skills/html-report/SKILL.md" = ".claude/skills/html-report/SKILL.md"
 "~/.claude/skills/study-deck" = ".claude/skills/study-deck"
 "~/.agents/skills/study-deck" = ".claude/skills/study-deck"
-"~/.claude/skills/hunk-review" = "~/.local/share/mise/installs/hunk/latest/hunkdiff-darwin-arm64/skills/hunk-review"
-"~/.agents/skills/hunk-review" = "~/.local/share/mise/installs/hunk/latest/hunkdiff-darwin-arm64/skills/hunk-review"
 "~/.codex/AGENTS.md" = ".config/agents/AGENTS.md"
 "~/.gemini/GEMINI.md" = ".config/agents/AGENTS.md"
 "~/.gemini/config/skills" = "~/.agents/skills"
 "~/.gemini/config/hooks.json" = ".config/gemini/hooks.json"
-"~/.config/zed/settings.json" = { source = ".config/zed/settings.json", mode = "symlink" }
 "~/.config/hunk/config.toml" = { source = ".config/hunk/config.toml" }
 "~/.grok/config.toml" = ".config/grok/config.toml"
+
+[dotfiles.ghostty]
+source = ".config/ghostty"
+variants = [{ os = "macos", target = "~/.config/ghostty" }]
+
+[dotfiles.borders]
+source = ".config/borders"
+variants = [{ os = "macos", target = "~/.config/borders" }]
+
+[dotfiles.rex]
+source = ".config/rex"
+variants = [{ os = "macos", target = "~/.config/rex" }]
+
+[dotfiles.zed-settings]
+source = ".config/zed/settings.json"
+variants = [{ os = "macos", target = "~/.config/zed/settings.json" }]
+
+[dotfiles.claude-hunk-review]
+source = "~/.local/share/mise/installs/hunk/latest/hunkdiff-darwin-arm64/skills/hunk-review"
+variants = [{ os = "macos", target = "~/.claude/skills/hunk-review" }]
+
+[dotfiles.agents-hunk-review]
+source = "~/.local/share/mise/installs/hunk/latest/hunkdiff-darwin-arm64/skills/hunk-review"
+variants = [{ os = "macos", target = "~/.agents/skills/hunk-review" }]
 
 [bootstrap.macos.launchd.agents.colima]
 program = "/opt/homebrew/bin/colima"
@@ -140,14 +180,14 @@ NSGlobalDomain = { "com.apple.trackpad.scaling" = 3.0, AppleShowAllExtensions = 
 "com.apple.finder" = { AppleShowAllExtensions = true }
 
 [bootstrap.hooks.post-defaults]
-run = 'defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict "Hide Ghostty" "@~$h"'
+run = 'if command -v defaults >/dev/null 2>&1; then defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict "Hide Ghostty" "@~$h"; fi'
 
 [tasks.bootstrap]
 run = '''
 mkdir -p ~/.config
 touch ~/.config/favdirs
 
-if command -v brew >/dev/null 2>&1; then
+if [ "$(uname -s)" = Darwin ] && command -v brew >/dev/null 2>&1; then
   # API metadata未公開のtapはmise bootstrap packagesで管理できないため直接インストール
   # ↑claudeの調査コピペ。真相は不明
   brew tap k1LoW/tap
@@ -168,7 +208,6 @@ if command -v brew >/dev/null 2>&1; then
     raycast \
     google-chrome \
     chatgpt \
-    jetbrains-toolbox \
     tabularis \
     notion \
     zed \

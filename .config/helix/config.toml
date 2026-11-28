@@ -5,7 +5,7 @@ theme = "catppuccin_mocha"
 scrolloff = 5
 line-number = "relative"
 bufferline = "always"
-clipboard-provider = "pasteboard"
+clipboard-provider = "{% if os() == 'macos' %}pasteboard{% else %}termcode{% endif %}"
 jump-label-alphabet = "fjdkslarueiwoqpvncmxz"
 trim-trailing-whitespace = true
 color-modes = true
@@ -74,8 +74,8 @@ q.q = ":quit!"
 space.g.g = "changed_file_picker"
 space.g.f = ":sh cd \"$(dirname \"%{file_path_absolute}\")\" && gh browse \"$(basename \"%{file_path_absolute}\")\""
 space.g.s = ":sh cd \"$(dirname \"%{file_path_absolute}\")\" && gh browse \"$(basename \"%{file_path_absolute}\"):%{selection_line_start}-%{selection_line_end}\""
-space.g.c = ":sh echo \"%{buffer_name}:%{selection_line_start}-%{selection_line_end}\" | pbcopy"
-space.g.y = ":sh printf \"%%s\" \"%{buffer_name}\" | pbcopy"
+space.g.c = ":sh echo \"%{buffer_name}:%{selection_line_start}-%{selection_line_end}\" | clipcopy"
+space.g.y = ":sh printf \"%%s\" \"%{buffer_name}\" | clipcopy"
 # :sh は非同期で tig の終了を待たずに画面復帰が走るため、同期実行の :insert-output を使う。
 # 出力はすべて /dev/tty に流してバッファに何も挿入されないようにしている。
 space.g.b = [
@@ -95,8 +95,8 @@ y = ["yank", "yank_to_clipboard"]
 space.g.g = "changed_file_picker"
 space.g.f = ":sh cd \"$(dirname \"%{file_path_absolute}\")\" && gh browse \"$(basename \"%{file_path_absolute}\")\""
 space.g.s = ":sh cd \"$(dirname \"%{file_path_absolute}\")\" && gh browse \"$(basename \"%{file_path_absolute}\"):%{selection_line_start}-%{selection_line_end}\""
-space.g.c = ":sh echo \"%{buffer_name}:%{selection_line_start}-%{selection_line_end}\" | pbcopy"
-space.g.y = ":sh printf \"%%s\" \"%{buffer_name}\" | pbcopy"
+space.g.c = ":sh echo \"%{buffer_name}:%{selection_line_start}-%{selection_line_end}\" | clipcopy"
+space.g.y = ":sh printf \"%%s\" \"%{buffer_name}\" | clipcopy"
 space.g.b = [
   ':insert-output cd "$(dirname "%{file_path_absolute}")"; tig blame +%{cursor_line} "$(basename "%{file_path_absolute}")" < /dev/tty > /dev/tty 2>&1; printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
   ':redraw',
