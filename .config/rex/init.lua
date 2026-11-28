@@ -13,6 +13,7 @@ rex.bind("cmd+right", "pane.focus", { direction = "right" })
 rex.bind("ctrl+b>o", "pane.focus_next")
 rex.bind("ctrl+b>shift+o", "pane.focus_previous")
 rex.bind("ctrl+b>q", "pane.go_to")
+rex.bind("cmd+a", "pane.view_activity")
 
 rex.bind("ctrl+b>shift+5", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>shift+'", "pane.split", { direction = "down" })
