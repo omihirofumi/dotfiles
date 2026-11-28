@@ -1,32 +1,26 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
+## Project structure
 
-This repository is a macOS dotfiles and workstation bootstrap setup managed by `mise`. The main entry point is `mise.toml`, which declares Homebrew packages, casks, user defaults, bootstrap tasks, and dotfile symlink mappings. User-facing documentation lives in `README.md`, while `CLAUDE.md` records agent-specific project context.
+This repository configures a macOS workstation. Start with `mise.toml` for tool versions, Homebrew packages and casks, dotfile links, macOS defaults, and LaunchAgents. Keep provisioning in mise and leave Nix out of the setup. The `caps-lock-to-escape` LaunchAgent runs `hidutil` at login. Edit that entry when changing the keyboard mapping.
 
-Managed dotfiles are stored as source files in the repository and linked into the home directory by `mise`. Key paths include `.zshrc`, `.gitconfig`, `.tmux.conf`, `.ideavimrc`, `.config/ghostty/`, `.config/karabiner/`, `.config/helix/`, `.config/jj/`, `.config/jjui/`, `.config/zed/`, and `.local/bin/` helper scripts.
+Shell startup files such as `.zshrc` live at the repository root. Tool settings and assets live under `.config/<tool>/`, including the Ghostty background image. Put executable helpers in `.local/bin/`. Keep repository instructions in this file, which `CLAUDE.md` imports. Edit `.config/agents/AGENTS.md` for rules that apply across repositories.
 
-## Build, Test, and Development Commands
+## Editing conventions
 
-- `mise trust`: trust this repository's `mise.toml` before running bootstrap tasks.
-- `mise bootstrap --dry-run`: preview package, dotfile, tool, and macOS default changes.
-- `mise bootstrap --yes --force-dotfiles --skip packages,tools,task`: apply dotfile links and defaults without installing packages or running tasks.
-- `mise bootstrap --yes`: run the full bootstrap, including Homebrew package and cask setup.
+Follow the tool’s native file format and match the surrounding indentation. For example, `.local/bin/jj-pr` uses two spaces inside shell conditionals. Give new commands descriptive lowercase names with hyphens.
 
-There is no application build step in this repository.
+When adding, moving, or removing a managed file, check its mapping in `[dotfiles]`. Keys are home-directory destinations and values identify repository sources. Directory mappings can already cover new files. For example, `symlink-each` links individual helpers from `.local/bin/`.
 
-## Coding Style & Naming Conventions
+## Bootstrap and verification
 
-Keep configuration files in their native formats: TOML for `mise`, Helix, JJ, and direnv; JSON for Karabiner, Zed, and Oh My Posh; shell for `.zshrc` and scripts in `.local/bin/`. Use two-space indentation for JSON and TOML unless an existing file uses another style. Prefer descriptive lowercase or tool-native names, for example `.config/helix/config.toml` or `.local/bin/hx-typescript-language-server-global`.
+- On a fresh checkout, review `mise.toml` and run `mise trust`.
+- Preview changes with `mise bootstrap --dry-run`. Add `--skip repos` when the checkout has uncommitted changes.
+- To apply links and macOS settings, use `mise bootstrap --yes --force-dotfiles --skip packages,tools,task`. Inspect existing destinations first because forcing links can replace local files.
+- Run `mise bootstrap --yes` for full workstation setup.
 
-## Testing Guidelines
+There is no application build or automated test suite. Check the dry-run output for the expected destinations. Run each changed helper directly with representative input and verify the result before committing.
 
-No automated test suite is defined. Validate changes by running `mise bootstrap --dry-run` and checking that the planned links and settings match the intended files. For scripts under `.local/bin/`, run the script directly or invoke its target command in a controlled shell before committing.
+## Commits and pull requests
 
-## Commit & Pull Request Guidelines
-
-Recent commits use short, lowercase, imperative or topic-style messages such as `zed` and `add dockdoor, remove alt-tab`. Keep commits focused and concise. Pull requests should explain the workstation behavior being changed, list affected tools or dotfiles, and include dry-run output or manual verification notes when bootstrap behavior changes.
-
-## Agent-Specific Instructions
-
-Do not overwrite existing generated or user-managed configuration without checking the target file first. For broad bootstrap changes, prefer documenting the expected `mise bootstrap --dry-run` result before applying changes.
+Use Jujutsu (`jj`) to review and commit changes. Recent subjects often start with a lowercase action and use “since” to explain why the change helps. In a pull request, describe the workstation behavior that changes and report the command and result used to verify it. Include a screenshot for visible changes.
