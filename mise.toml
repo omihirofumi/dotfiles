@@ -46,6 +46,7 @@ yazi = { version = "latest", os = ["linux"] }
 zoxide = { version = "latest", os = ["linux"] }
 
 [bootstrap.brew.taps]
+"laishulu/homebrew" = "https://github.com/laishulu/homebrew-homebrew.git"
 
 [bootstrap.packages]
 "brew:fzf" = { version = "latest", os = "macos" }
@@ -83,6 +84,7 @@ zoxide = { version = "latest", os = ["linux"] }
 "brew:direnv" = { version = "latest", os = "macos" }
 "brew:colima" = { version = "latest", os = "macos" }
 "brew:deno" = { version = "latest", os = "macos" }
+"brew:laishulu/homebrew/macism" = { version = "latest", os = "macos" }
 
 [bootstrap.repos]
 "~/.dotfiles" = { url = "https://github.com/omihirofumi/dotfiles", ref = "main" }

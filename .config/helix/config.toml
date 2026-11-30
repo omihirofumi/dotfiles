@@ -37,7 +37,12 @@ git-ignore = false
 snippets = false
 
 [keys.insert]
+{% if os() == 'macos' -%}
+esc = ["normal_mode", ":sh macism net.mtgto.inputmethod.macSKK.ascii"]
+"C-[" = ["normal_mode", ":sh macism net.mtgto.inputmethod.macSKK.ascii"]
+{% else -%}
 "C-[" = "normal_mode"
+{% endif -%}
 "C-m" = "insert_newline"
 "C-space" = "completion"
 "C-e" = "goto_line_end"
