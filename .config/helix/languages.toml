@@ -64,3 +64,15 @@ name = "go"
 language-servers = ["gopls"]
 auto-format = true
 formatter = { command = "goimports" }
+
+[language-server.scls]
+command = "simple-completion-language-server"
+
+[language-server.scls.config]
+feature_words = false
+feature_snippets = false
+feature_unicode_input = true
+
+[[language]]
+name = "lean"
+language-servers = ["lean", "scls"]

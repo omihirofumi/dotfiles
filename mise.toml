@@ -9,6 +9,7 @@ activate_shims = false
 [tools]
 agy = { version = "latest", os = ["macos"] }
 bat = { version = "latest", os = ["linux"] }
+"cargo:https://github.com/estin/simple-completion-language-server" = "branch:main"
 claude = "latest"
 codex = "latest"
 delta = { version = "latest", os = ["linux"] }
@@ -64,6 +65,7 @@ zoxide = { version = "latest", os = ["linux"] }
 "brew:ghq" = { version = "latest", os = "macos" }
 "brew:pet" = { version = "latest", os = "macos" }
 "brew:rustup" = { version = "latest", os = "macos" }
+"brew:elan-init" = { version = "latest", os = "macos" }
 "brew:docker" = { version = "latest", os = "macos" }
 "brew:docker-buildx" = { version = "latest", os = "macos" }
 "brew:docker-compose" = { version = "latest", os = "macos" }
@@ -103,6 +105,7 @@ zoxide = { version = "latest", os = ["linux"] }
 "~/.config/helix/config.toml" = { source = ".config/helix/config.toml", mode = "template" }
 "~/.config/helix/languages.toml" = ".config/helix/languages.toml"
 "~/.config/helix/themes" = ".config/helix/themes"
+"~/.config/helix/unicode-input" = ".config/helix/unicode-input"
 "~/.config/jj" = ".config/jj"
 "~/.config/jjui" = ".config/jjui"
 "~/.config/prpr" = ".config/prpr"
