@@ -12,6 +12,7 @@ rex.bind("cmd+up", "pane.focus", { direction = "up" })
 rex.bind("cmd+right", "pane.focus", { direction = "right" })
 rex.bind("ctrl+b>o", "pane.focus_next")
 rex.bind("ctrl+b>shift+o", "pane.focus_previous")
+rex.bind("ctrl+b>;", "client.navigate.back")
 rex.bind("ctrl+b>q", "pane.go_to")
 rex.bind("cmd+a", "pane.view_activity")
 
