@@ -129,10 +129,6 @@ zoxide = { version = "latest", os = ["linux"] }
 source = ".config/ghostty"
 variants = [{ os = "macos", target = "~/.config/ghostty" }]
 
-[dotfiles.borders]
-source = ".config/borders"
-variants = [{ os = "macos", target = "~/.config/borders" }]
-
 [dotfiles.rex]
 source = ".config/rex"
 variants = [{ os = "macos", target = "~/.config/rex" }]
@@ -197,8 +193,6 @@ if [ "$(uname -s)" = Darwin ] && command -v brew >/dev/null 2>&1; then
   # ↑claudeの調査コピペ。真相は不明
   brew tap k1LoW/tap
   brew install k1LoW/tap/mo
-  brew install FelixKratz/formulae/borders
-  brew services start borders
 
   brew install --cask --force \
     1password \
