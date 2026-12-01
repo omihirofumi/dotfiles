@@ -101,6 +101,7 @@ zoxide = { version = "latest", os = ["linux"] }
 "~/.tmux.conf" = ".tmux.conf"
 "~/.config/direnv/direnv.toml" = ".config/direnv/direnv.toml"
 "~/.config/negligible.omp.json" = ".config/negligible.omp.json"
+"~/.ideavimrc" = ".ideavimrc"
 "~/.local/bin" = { source = ".local/bin", mode = "symlink-each" }
 "~/.config/helix/config.toml" = { source = ".config/helix/config.toml", mode = "template" }
 "~/.config/helix/languages.toml" = ".config/helix/languages.toml"
