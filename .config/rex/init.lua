@@ -58,6 +58,9 @@ rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
 require("agent_selection")
 rex.bind("cmd+e", "agent_selection")
 
+require("workspace_switcher")
+rex.bind("cmd+shift+w", "switch_workspace")
+
 package.path = os.getenv("HOME") .. "/ghq/hobby/github.com/omihirofumi/rex-work/?.lua;" .. package.path
 local ok, err = pcall(require, "work")
 if not ok then rex.log("warn", err) end
