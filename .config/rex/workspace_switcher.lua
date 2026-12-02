@@ -22,6 +22,12 @@ local function lines(text)
   return (text .. "\n"):gmatch("(.-)\n")
 end
 
+local function exec_in_zsh(argv, opts)
+  local cmd = { "zsh", "-c", 'exec "$0" "$@"' }
+  for _, arg in ipairs(argv) do cmd[#cmd + 1] = arg end
+  return rex.exec(cmd, opts)
+end
+
 local function process_cwd(info)
   if info == nil then return nil end
   local p = info.foreground or info.child
@@ -29,7 +35,7 @@ local function process_cwd(info)
 end
 
 local function git_worktrees(cwd)
-  local r = rex.exec({ "git", "worktree", "list", "--porcelain" }, { cwd = cwd, timeout = 5 })
+  local r = exec_in_zsh({ "git", "worktree", "list", "--porcelain" }, { cwd = cwd, timeout = 5 })
   if r == nil or not r.ok then return {} end
   local entries = {}
   local entry = nil
@@ -56,16 +62,42 @@ local function git_worktrees(cwd)
   return usable
 end
 
+local jj_store_owner_script = [=[
+root=$(jj workspace root --ignore-working-copy) || exit 1
+repo="$root/.jj/repo"
+if [[ -d $repo ]]; then
+  print -r -- $root
+elif [[ -f $repo ]]; then
+  store=$(<$repo)
+  [[ $store == /* ]] || store="$root/.jj/$store"
+  [[ -d $store ]] || exit 1
+  print -r -- ${store:A:h:h}
+else
+  exit 1
+fi
+]=]
+
+local function jj_store_owner(cwd)
+  local r = rex.exec({ "zsh", "-c", jj_store_owner_script }, { cwd = cwd, timeout = 5 })
+  if r == nil or not r.ok then return nil end
+  local path = r.stdout:match("^(.-)\n*$")
+  if path == "" then return nil end
+  return path
+end
+
 local function jj_workspaces(cwd)
-  local r = rex.exec(
+  local r = exec_in_zsh(
     { "jj", "workspace", "list", "--ignore-working-copy", "--color=never", "-T", jj_template },
     { cwd = cwd, timeout = 5 }
   )
   if r == nil or not r.ok then return {} end
   local entries = {}
   for line in lines(r.stdout) do
-    local name, path = line:match("^(.-)\t(.+)$")
-    if name ~= nil then
+    local name, path = line:match("^(.-)\t(.*)$")
+    if name == "default" and path == "" then
+      path = jj_store_owner(cwd) or ""
+    end
+    if name ~= nil and path ~= "" then
       entries[#entries + 1] = { name = name, path = path }
     end
   end
