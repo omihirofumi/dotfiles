@@ -11,6 +11,13 @@ toggle_sidebar = ["Space b"]
 [diff]
 wrap = true
 
+[workspace]
+root = ".."
+repository = "current"
+
+[editor]
+open_in = "workspace"
+
 [[editor.rules]]
 extensions = ["java", "kt", "kts"]
 command = ["idea", "--line", "{line}", "{file}"]
