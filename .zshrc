@@ -241,23 +241,31 @@ function ghq-dup () {
   done
 }
 
+function _fzf_src_candidates () {
+  local root dir
+  local -A repos
+
+  printf '%s\t%s\n' "$HOME/ghq/hobby" hobby
+  for root in ${(f)"$(ghq root --all)"}; do
+    for dir in $root/*(-/N) $root/*/*(-/N) $root/*/*/*(-/N); do
+      (( ${+repos[${dir:h}]} || ${+repos[${dir:h:h}]} )) && continue
+      [[ -e $dir/.git || -e $dir/.jj ]] || continue
+      repos[$dir]=1
+      printf '%s\t%s\n' "$dir" "${dir#$root/}"
+    done
+  done
+}
+
 function fzf-src () {
-  local repo
+  local selected
 
-  repo=$({ printf '%s\n' hobby; ghq list; } | awk '
-    /-agent[0-9]+$/ { printf "\033[33m[agent] %s\033[0m\n", $0; next }
-                    { print }
-  ' | fzf --reverse --ansi --prompt="repo: ")
+  selected=$(_fzf_src_candidates | awk -F '\t' '
+    $2 ~ /-agent[0-9]+$/ { printf "%s\t\033[33m[agent] %s\033[0m\n", $1, $2; next }
+                         { print }
+  ' | fzf --reverse --ansi --delimiter='\t' --with-nth=2 --prompt="repo: ")
 
-  repo=$(echo "$repo" | sed 's/\[agent\] //')
-
-  if [ -n "$repo" ]; then
-    if [ "$repo" = hobby ]; then
-      repo="$HOME/ghq/hobby"
-    else
-      repo=$(ghq list --full-path --exact "$repo")
-    fi
-    BUFFER="cd ${(q)repo}"
+  if [ -n "$selected" ]; then
+    BUFFER="cd ${(q)${selected%%$'\t'*}}"
     zle accept-line
   fi
   zle clear-screen
