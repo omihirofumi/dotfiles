@@ -73,6 +73,10 @@ feature_words = false
 feature_snippets = false
 feature_unicode_input = true
 
+[language-server.lean-prism]
+command = "lean-prism"
+args = ["serve"]
+
 [[language]]
 name = "lean"
-language-servers = ["lean", "scls"]
+language-servers = ["lean-prism", "scls"]

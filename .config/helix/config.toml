@@ -35,6 +35,7 @@ git-ignore = false
 
 [editor.lsp]
 snippets = false
+display-progress-messages = true
 
 [keys.insert]
 "C-[" = "normal_mode"
