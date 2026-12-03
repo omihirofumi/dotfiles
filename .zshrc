@@ -109,6 +109,9 @@ fi
 
 _zsh_cache_source ww ww ww init zsh
 
+# prpr: S moves this shell into the review workspace instead of starting a child shell
+_zsh_cache_source prpr prpr prpr init zsh
+
 ######## fzf ########
 _zsh_cache_source fzf fzf fzf --zsh
 
