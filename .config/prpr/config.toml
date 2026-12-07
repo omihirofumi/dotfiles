@@ -1,6 +1,5 @@
 [ai]
 provider = "claude"
-language = "en"
 auto_explain = false
 timeout_seconds = 180
 max_input_bytes = 160000
@@ -18,7 +17,3 @@ repository = "current"
 [editor]
 open_in = "workspace"
 
-[[editor.rules]]
-extensions = ["java", "kt", "kts"]
-command = ["idea", "--line", "{line}", "{file}"]
-background = true
