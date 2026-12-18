@@ -117,6 +117,8 @@ zoxide = { version = "latest", os = ["linux"] }
 "~/.claude/skills/html-report/SKILL.md" = ".claude/skills/html-report/SKILL.md"
 "~/.claude/skills/study-deck" = ".claude/skills/study-deck"
 "~/.agents/skills/study-deck" = ".claude/skills/study-deck"
+"~/.claude/skills/repo-walkthrough" = ".claude/skills/repo-walkthrough"
+"~/.agents/skills/repo-walkthrough" = ".claude/skills/repo-walkthrough"
 "~/.codex/AGENTS.md" = ".config/agents/AGENTS.md"
 "~/.gemini/GEMINI.md" = ".config/agents/AGENTS.md"
 "~/.gemini/config/skills" = "~/.agents/skills"
