@@ -49,4 +49,4 @@ pr = ["util", "exec", "--", "jj-pr"]
 auto-track-created-bookmarks = "*"
 
 [revsets]
-log = "@ | ancestors(trunk(), 12)"
+log = "all()"
